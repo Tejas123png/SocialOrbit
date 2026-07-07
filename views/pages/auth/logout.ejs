@@ -1,0 +1,21 @@
+<div class="auth-wrapper flex justify-center items-center h-screen">
+  <div class="auth-card" style="text-align: center;">
+    <h2 style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 1rem;">Logging out...</h2>
+    <div style="display: flex; justify-content: center;">
+       <div class="spinner" style="width: 30px; height: 30px; border: 3px solid rgba(255, 159, 100, 0.3); border-radius: 50%; border-top-color: var(--primary); animation: spin 1s linear infinite;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Call real logout endpoint
+  fetch('/auth/logout', { method: 'POST' })
+    .finally(() => {
+      // Clear local app state
+      localStorage.removeItem('socialOrbitState');
+      if (window.appState) window.appState = null;
+      setTimeout(() => {
+        window.location.href = '/login';
+      }, 600);
+    });
+</script>

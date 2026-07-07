@@ -1,0 +1,10 @@
+<% if (day.date === null) { %>
+  <div class="calendar-day-cell empty"></div>
+<% } else { %>
+  <div class="calendar-day-cell" data-date="<%= day.fullDate %>">
+    <span class="calendar-date-number"><%= day.date %></span>
+    <% day.posts.forEach(post => { %>
+      <%- include('./postcard', { post: post }) %>
+    <% }) %>
+  </div>
+<% } %>

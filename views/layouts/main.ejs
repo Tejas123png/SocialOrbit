@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= title %>
+  </title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600&family=Urbanist:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Core Architecture CSS -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/utilities.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/toast.css">
+  <link rel="stylesheet" href="/css/usagelimits.css">
+  <link rel="stylesheet" href="/css/animations.css">
+
+  <!-- Legacy Component CSS (To be phased out) -->
+  <link rel="stylesheet" href="/css/calendar.css">
+  <link rel="stylesheet" href="/css/manageposts.css">
+  <link rel="stylesheet" href="/css/settings.css">
+  <link rel="stylesheet" href="/css/queue.css">
+
+  <!-- Client-Side Guard -->
+  <script src="/js/auth.js"></script>
+
+  <!-- Core State Engine -->
+  <script src="/js/app_state.js?v=2"></script>
+</head>
+
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <%- include('../partials/sidebar') %>
+
+      <!-- Main Content Area -->
+      <div class="main">
+
+        <!-- Topbar / Navbar -->
+        <%- include('../partials/navbar') %>
+
+          <!-- Dynamic Page Content -->
+          <div class="content">
+            <%- body %>
+          </div>
+
+      </div>
+  </div>
+
+  <!-- Hidden Templates -->
+  <div style="display:none;">
+    <%- include('../partials/previewCard') %>
+  </div>
+
+  <!-- Global JS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/connection_status.js"></script>
+  <script src="/js/createpost.js?v=2"></script>
+  <script src="/js/postpreview.js"></script>
+  <script src="/js/analytics.js"></script>
+  <script src="/js/calendar.js"></script>
+  <script src="/js/manageposts.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/settings.js?v=2"></script>
+  <script src="/js/social.js?v=2"></script>
+  <!-- Global Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+</body>
+
+</html>

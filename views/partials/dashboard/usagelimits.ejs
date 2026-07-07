@@ -1,0 +1,87 @@
+<!-- Daily Usage Limits Card — compact, premium design -->
+<script>
+  window.USAGE_LIMITS = <%- usageLimits || '{"postCredits":5,"scheduleCredits":3,"maxPost":5,"maxSchedule":3}' %>;
+</script>
+
+<div class="usage-limits-card animate-fade-in delay-100" id="usageLimitsCard">
+  <div class="usage-limits-header">
+    <div class="usage-limits-title-row">
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+      </svg>
+      <h4 class="usage-limits-title">Daily Usage</h4>
+    </div>
+    <span class="usage-limits-reset-badge" id="usageResetBadge">
+      <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      Resets at 12:00 AM
+    </span>
+  </div>
+
+  <div class="usage-limits-meters">
+    <!-- Post Credits -->
+    <div class="usage-meter" id="postCreditMeter">
+      <div class="usage-meter-label">
+        <span class="usage-meter-name">Posts</span>
+        <span class="usage-meter-count" id="postCreditCount">
+          <span class="usage-meter-current" id="postCreditCurrent">5</span>
+          <span class="usage-meter-separator">/</span>
+          <span class="usage-meter-max">5</span>
+        </span>
+      </div>
+      <div class="usage-meter-track">
+        <div class="usage-meter-fill usage-meter-fill-post" id="postCreditBar" style="width: 100%"></div>
+      </div>
+    </div>
+
+    <!-- Schedule Credits -->
+    <div class="usage-meter" id="scheduleCreditMeter">
+      <div class="usage-meter-label">
+        <span class="usage-meter-name">Schedules</span>
+        <span class="usage-meter-count" id="scheduleCreditCount">
+          <span class="usage-meter-current" id="scheduleCreditCurrent">3</span>
+          <span class="usage-meter-separator">/</span>
+          <span class="usage-meter-max">3</span>
+        </span>
+      </div>
+      <div class="usage-meter-track">
+        <div class="usage-meter-fill usage-meter-fill-schedule" id="scheduleCreditBar" style="width: 100%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const limits = window.USAGE_LIMITS;
+  if (!limits) return;
+
+  const postCurrent = document.getElementById('postCreditCurrent');
+  const scheduleCurrent = document.getElementById('scheduleCreditCurrent');
+  const postBar = document.getElementById('postCreditBar');
+  const scheduleBar = document.getElementById('scheduleCreditBar');
+
+  if (postCurrent) postCurrent.textContent = limits.postCredits;
+  if (scheduleCurrent) scheduleCurrent.textContent = limits.scheduleCredits;
+
+  const postPct = (limits.postCredits / limits.maxPost) * 100;
+  const schedulePct = (limits.scheduleCredits / limits.maxSchedule) * 100;
+
+  if (postBar) postBar.style.width = postPct + '%';
+  if (scheduleBar) scheduleBar.style.width = schedulePct + '%';
+
+  // Color shift when credits are low
+  if (limits.postCredits === 0) {
+    postBar?.classList.add('usage-meter-fill-exhausted');
+  } else if (limits.postCredits <= 1) {
+    postBar?.classList.add('usage-meter-fill-low');
+  }
+
+  if (limits.scheduleCredits === 0) {
+    scheduleBar?.classList.add('usage-meter-fill-exhausted');
+  } else if (limits.scheduleCredits <= 1) {
+    scheduleBar?.classList.add('usage-meter-fill-low');
+  }
+})();
+</script>

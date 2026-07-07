@@ -1,0 +1,19 @@
+<div class="card h-full d-flex flex-col">
+  <h3 class="font-heading text-lg mb-4">Publish Timing</h3>
+
+  <!-- Mode Toggle -->
+  <div class="d-flex gap-2 mb-4 p-1 rounded-md" style="background: rgba(0,0,0,0.2);">
+    <button class="btn w-full schedule-mode active" data-mode="now" style="border-radius: var(--radius-sm); padding: 4px 0;">
+      Publish Now
+    </button>
+    <button class="btn w-full schedule-mode" data-mode="schedule" style="border-radius: var(--radius-sm); padding: 4px 0;">
+      Schedule
+    </button>
+  </div> 
+
+  <!-- Inputs -->
+  <div class="scheduler-inputs hidden d-flex flex-col gap-2 flex-1" id="schedulerInputs">
+    <input type="date" id="scheduleDate" class="form-input" min="" max="9999-12-31" />
+    <input type="time" id="scheduleTime" class="form-input" />
+  </div>
+</div>

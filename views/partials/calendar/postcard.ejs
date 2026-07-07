@@ -1,0 +1,23 @@
+<%
+  const dateObj = new Date(post.scheduledAt);
+  let hours = dateObj.getHours();
+  const minutes = dateObj.getMinutes().toString().padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12;
+  hours = hours ? hours : 12; // the hour '0' should be '12'
+  const timeFormatted = `${hours}:${minutes} ${ampm}`;
+%>
+<div class="post-card" data-id="<%= post.id %>" data-platform="<%= post.platform %>" data-status="<%= post.status %>">
+  <div class="post-card-header">
+    <span class="post-time"><%= timeFormatted %></span>
+    <span class="post-platform platform-<%= post.platform %>">
+      <%= post.platform %>
+    </span>
+  </div>
+  <div class="post-content">
+    <%= post.content %>
+  </div>
+  <div class="post-status status-<%= post.status %>">
+    <%= post.status %>
+  </div>
+</div>

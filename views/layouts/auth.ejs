@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= title %>
+  </title>
+
+  <!-- Client-side Guard -->
+  <script src="/js/auth.js"></script>
+
+  <!-- Core State Engine -->
+  <script src="/js/app_state.js"></script>
+  <script>
+    // Universal Safety Net: Prevents crashes during slow networks (e.g. Google Meet calls)
+    if (typeof window.setAppState !== 'function') {
+      window.setAppState = function () { console.warn("State Engine lagging..."); };
+      window.appState = { user: null, settings: { theme: 'dark' } };
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600&family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core Architecture & Auth CSS -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/utilities.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="stylesheet" href="/css/toast.css">
+</head>
+
+<body>
+  <!-- Dynamic Page Content (No Sidebar/Navbar) -->
+  <div class="auth-layout-container">
+    <%- body %>
+  </div>
+
+  <!-- Global Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Toast Engine -->
+  <script src="/js/toast.js"></script>
+</body>
+
+</html>

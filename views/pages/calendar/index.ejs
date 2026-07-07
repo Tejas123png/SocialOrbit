@@ -1,0 +1,17 @@
+<div class="calendar-container">
+  <%- include('../../partials/calendar/header') %>
+  <%- include('../../partials/calendar/filters') %>
+  
+  <script>
+    // Expose rawPosts to client-side JS for the drawer
+    window.calendarPosts = <%- rawPosts %>;
+  </script>
+
+  <div class="calendar-layout-wrapper">
+    <div class="calendar-main">
+      <%- include('../../partials/calendar/grid') %>
+    </div>
+    
+    <%- include('../../partials/calendar/drawer') %>
+  </div>
+</div>

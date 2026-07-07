@@ -1,0 +1,211 @@
+/**
+ * SocialOrbit — Usage Limits CSS
+ * Premium, minimal credit meters for the Midnight Indigo theme.
+ */
+
+/* ─── Dashboard Usage Card ─────────────────────────────────────────────────── */
+
+.usage-limits-card {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.04) 0%, rgba(34, 211, 238, 0.02) 100%), var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-6);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  margin-top: var(--space-6);
+  transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.usage-limits-card:hover {
+  border-color: rgba(99, 102, 241, 0.12);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.usage-limits-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.usage-limits-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--foreground);
+}
+
+.usage-limits-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.usage-limits-reset-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.usage-limits-meters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+/* ─── Meter Bars ───────────────────────────────────────────────────────────── */
+
+.usage-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.usage-meter-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.usage-meter-name {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.usage-meter-count {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-meter-separator {
+  color: var(--muted-foreground);
+  font-weight: 400;
+  margin: 0 1px;
+}
+
+.usage-meter-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.usage-meter-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+  min-width: 0;
+}
+
+.usage-meter-fill-post {
+  background: linear-gradient(90deg, var(--primary) 0%, #818cf8 100%);
+}
+
+.usage-meter-fill-schedule {
+  background: linear-gradient(90deg, var(--accent) 0%, #67e8f9 100%);
+}
+
+/* Low credits — amber warning */
+.usage-meter-fill-low {
+  background: linear-gradient(90deg, var(--warning) 0%, #fbbf24 100%) !important;
+}
+
+/* Exhausted — danger red, zero-width bar */
+.usage-meter-fill-exhausted {
+  background: linear-gradient(90deg, var(--danger) 0%, #f87171 100%) !important;
+  width: 0% !important;
+}
+
+/* ─── Create Page Credit Strip ─────────────────────────────────────────────── */
+
+.usage-credit-strip {
+  display: flex;
+  gap: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-md);
+}
+
+.usage-credit-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+}
+
+.usage-credit-indicator strong {
+  color: var(--foreground);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-credit-indicator svg {
+  opacity: 0.5;
+}
+
+/* Credit exhausted state for indicators */
+.usage-credit-indicator.exhausted {
+  color: var(--danger);
+}
+
+.usage-credit-indicator.exhausted strong {
+  color: var(--danger);
+}
+
+.usage-credit-indicator.exhausted svg {
+  opacity: 1;
+  color: var(--danger);
+}
+
+/* ─── Limit Warning Message ────────────────────────────────────────────────── */
+
+.usage-limit-warning {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.12);
+  border-radius: var(--radius-md);
+  color: #fca5a5;
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.usage-limit-warning svg {
+  color: var(--danger);
+  flex-shrink: 0;
+}
+
+/* ─── Button disabled-by-limit state ───────────────────────────────────────── */
+
+.btn-limit-reached {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  color: var(--muted-foreground) !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+
+.btn-limit-reached:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}

@@ -1,0 +1,17 @@
+<div class="library-container animate-fade-in">
+  <div class="library-header">
+    <h2 class="library-title">Content Library</h2>
+    <div class="library-actions">
+      <button onclick="window.location.href='/create'">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Create Post
+      </button>
+    </div>
+  </div>
+  
+  <%- include('../../partials/posts/filters') %>
+  <%- include('../../partials/posts/postlist') %>
+</div>

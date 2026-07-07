@@ -1,0 +1,15 @@
+<div class="calendar-grid">
+  <!-- Week Headers -->
+  <div class="calendar-day-header">Sun</div>
+  <div class="calendar-day-header">Mon</div>
+  <div class="calendar-day-header">Tue</div>
+  <div class="calendar-day-header">Wed</div>
+  <div class="calendar-day-header">Thu</div>
+  <div class="calendar-day-header">Fri</div>
+  <div class="calendar-day-header">Sat</div>
+
+  <!-- Calendar Days -->
+  <% calendarDays.forEach(day => { %>
+    <%- include('./daycell', { day: day }) %>
+  <% }) %>
+</div>

@@ -1,0 +1,44 @@
+<div class="animate-fade-in">
+  <!-- Supabase browser client for direct-to-Storage uploads -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script>
+    // Server-injected edit data for hydration
+    window.EDIT_POST = <%- editPostData || "null" %>;
+    // Server-injected usage limits
+    window.USAGE_LIMITS = <%- usageLimits || '{"postCredits":5,"scheduleCredits":3,"maxPost":5,"maxSchedule":3}' %>;
+    // Public-safe Supabase config for direct browser → Storage uploads.
+    // SUPABASE_SERVICE_ROLE_KEY is never exposed here.
+    window.SUPABASE_URL  = '<%- supabaseUrl %>';
+    window.SUPABASE_ANON = '<%- supabaseAnon %>';
+  </script>
+  
+  <div class="grid" style="grid-template-columns: 3fr 2fr; gap: var(--space-8);">
+    <!-- LEFT: Compose Area -->
+    <div class="d-flex flex-col gap-6">
+      <!-- Post Editor -->
+      <%- include('../../partials/createpage_post/posteditor') %>
+
+      <div class="grid grid-cols-2 gap-6">
+        <!-- Platform Selector -->
+        <%- include('../../partials/createpage_post/platformselector') %>
+
+        <!-- Scheduler window -->
+        <%- include('../../partials/createpage_post/scheduler') %>
+      </div>
+
+      <!-- Media Upload -->
+      <%- include('../../partials/createpage_post/mediaupload') %>
+
+      <!-- Action Buttons -->
+      <div class="mt-4">
+        <%- include('../../partials/createpage_post/actionbutton') %>
+      </div>
+    </div>
+
+    <!-- RIGHT: Preview Area -->
+    <div class="preview-container" style="position: sticky; top: var(--space-8);">
+      <h3 class="font-heading text-xl mb-4">Preview</h3>
+      <%- include('../../partials/createpage_post/postpreview') %>
+    </div>
+  </div>
+</div>

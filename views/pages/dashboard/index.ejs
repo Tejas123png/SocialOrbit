@@ -1,0 +1,19 @@
+<div class="dashboard-container">
+  <!-- Hero Section -->
+  <%- include('../../partials/dashboard/hero') %>
+  
+  <!-- Daily Usage Limits -->
+  <%- include('../../partials/dashboard/usagelimits') %>
+
+  <div class="grid grid-cols-2 gap-6 mt-8 animate-fade-in delay-100">
+    <!-- Left Column: Recent Posts -->
+    <div class="dash-col">
+      <%- include('../../partials/dashboard/recentposts') %>
+    </div>
+    
+    <!-- Right Column: Upcoming Queue -->
+    <div class="dash-col">
+      <%- include('../../partials/dashboard/upcomingposts') %>
+    </div>
+  </div>
+</div>

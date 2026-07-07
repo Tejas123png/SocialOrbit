@@ -1,0 +1,7 @@
+<%- include('./empty') %>
+
+<div class="post-list-grid" id="post-list-grid" <%- posts.length === 0 ? 'style="display: none;"' : '' %>>
+  <% posts.forEach(post => { %>
+    <%- include('./postcard', { post: post }) %>
+  <% }) %>
+</div>

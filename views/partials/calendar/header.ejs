@@ -1,0 +1,13 @@
+<%
+  const monthNames = ["January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"];
+  const displayMonth = monthNames[currentMonth];
+%>
+<div class="calendar-header">
+  <h2 class="calendar-header-title"><%= displayMonth %> <%= currentYear %></h2>
+  <div class="calendar-nav-buttons">
+    <button id="todayBtn" class="today-btn">Today</button>
+    <button id="prevMonthBtn">Previous</button>
+    <button id="nextMonthBtn">Next</button>
+  </div>
+</div>

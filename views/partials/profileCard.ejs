@@ -1,0 +1,26 @@
+<!-- Profile Settings Card Partial -->
+<div class="settings-section profile-card-module">
+  <h3 class="section-title">Profile Information</h3>
+  
+  <div class="profile-upload-wrapper">
+    <div class="avatar-preview" id="setting-avatar-preview">
+      <span id="setting-avatar-initials">US</span>
+    </div>
+    <div class="upload-controls">
+      <label for="avatar-upload" class="upload-btn">Upload picture</label>
+      <input type="file" id="avatar-upload" accept="image/*" class="hidden-input">
+      <button type="button" class="remove-btn" id="remove-avatar-btn">Remove</button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="setting-name">Display Name</label>
+    <input type="text" id="setting-name" class="form-input" placeholder="e.g. Jane Doe">
+    <span id="setting-error-msg" class="error-text"></span>
+  </div>
+
+  <div class="form-group">
+    <label for="setting-handle">Username / Handle</label>
+    <input type="text" id="setting-handle" class="form-input" placeholder="e.g. @janedoe">
+  </div>
+</div>

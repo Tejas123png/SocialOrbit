@@ -1,0 +1,40 @@
+<div class="card h-full">
+  <div class="d-flex align-center justify-between mb-6">
+    <h3 class="font-heading text-xl">Upcoming Queue</h3>
+    <a href="/posts" class="btn btn-ghost text-sm">View all</a>
+  </div>
+  <div class="dash-list">
+    <% if (upcomingPosts.length === 0) { %>
+      <div class="empty-state">
+        <div class="empty-state-icon">
+          <svg width="48" height="48" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <h4 class="empty-state-title font-heading">Queue is empty</h4>
+        <p class="empty-state-desc">Your scheduled posts will appear here. Stay ahead by scheduling content.</p>
+        <a href="/create" class="btn btn-secondary mt-4">Schedule a Post</a>
+      </div>
+    <% } else { %>
+      <% upcomingPosts.forEach(post => {
+        const d = new Date(post.scheduled_at);
+        const timeStr = d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+      %>
+        <div class="timeline-item" data-id="<%= post.id %>">
+          <div class="timeline-meta">
+            <%= timeStr %>
+          </div>
+          <div class="timeline-content">
+            <p class="text-sm"><%= post.content.length > 80 ? post.content.substring(0, 80) + '...' : post.content %></p>
+            <div class="d-flex align-center gap-2">
+              <div class="timeline-platform-icon">
+                <%- include('../../partials/icons/platform', { platform: post.platform }) %>
+              </div>
+              <span class="status-pill status-scheduled">Scheduled</span>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</div>
